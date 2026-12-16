@@ -13,7 +13,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Italianno&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
 
     body {
       font-family: 'Montserrat', sans-serif;
@@ -28,6 +28,10 @@
 
     .font-calligraphy {
       font-family: 'Italianno', cursive;
+    }
+
+    .font-names {
+      font-family: 'Great Vibes', cursive;
     }
 
     /* SOBRE LILA PASTEL */
@@ -138,6 +142,21 @@
     .torn-edge {
       clip-path: polygon(0% 0%, 100% 0%, 100% 93%, 95% 97%, 88% 92%, 80% 98%, 72% 93%, 63% 97%, 55% 92%, 46% 98%, 38% 93%, 28% 97%, 20% 92%, 11% 97%, 0% 93%);
     }
+
+    /* Efecto de humo / bruma al revelar la primera foto */
+    .smoke-overlay {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 30% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(248, 246, 251, 0.55) 35%, rgba(232, 215, 241, 0) 68%),
+        radial-gradient(circle at 72% 35%, rgba(255, 255, 255, 0.88) 0%, rgba(248, 246, 251, 0.45) 40%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(circle at 52% 75%, rgba(255, 255, 255, 0.9) 0%, rgba(232, 215, 241, 0.4) 45%, rgba(255, 255, 255, 0) 75%);
+      filter: blur(18px);
+      will-change: transform, opacity, filter;
+    }
   </style>
 </head>
 <body class="flex justify-center items-center min-h-screen">
@@ -151,9 +170,9 @@
         <div class="flap-top"></div>
 
         <div class="top-names-container">
-          <div class="font-calligraphy text-6xl text-gray-800 leading-none">Natalia</div>
-          <div class="font-calligraphy text-4xl text-gray-700 my-1">&</div>
-          <div class="font-calligraphy text-6xl text-gray-800 leading-none">Ivan</div>
+          <div class="font-names text-6xl text-gray-800 leading-none">Natalia</div>
+          <div class="font-names text-4xl text-gray-700 my-1">&</div>
+          <div class="font-names text-6xl text-gray-800 leading-none">Ivan</div>
         </div>
 
         <svg class="envelope-lines w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 100 100">
@@ -183,12 +202,13 @@
       <section class="reveal-el relative w-full bg-[#fdfbfd]">
         <div class="torn-edge overflow-hidden aspect-[4/5] relative">
           <img src="Foto1.png" alt="Natalia e Ivan" class="w-full h-full object-cover"/>
+          <div id="hero-smoke" class="smoke-overlay"></div>
         </div>
       </section>
 
       <!-- NOMBRES Y DIBUJO DE ANILLOS -->
       <section class="reveal-el py-6 px-4">
-        <h1 class="font-calligraphy text-6xl text-gray-800 flex items-center justify-center gap-2">
+        <h1 class="font-names text-6xl text-gray-800 flex items-center justify-center gap-2">
           <span>Natalia</span>
           <span class="text-3xl text-purple-400">♡</span>
           <span>Ivan</span>
@@ -199,309 +219,4 @@
             <circle cx="9" cy="12" r="5"></circle>
             <circle cx="15" cy="12" r="5"></circle>
           </svg>
-          <p class="text-xs tracking-[0.2em] text-gray-400 mt-3">— 08 · 05 · 2027 —</p>
-        </div>
-      </section>
-
-      <!-- FRASE DE AMOR -->
-      <section class="reveal-el my-8 px-6 py-10 bg-watercolor-lila relative">
-        <p class="font-calligraphy text-4xl text-gray-800 leading-snug">
-          Es un honor invitarte a la celebración de nuestra boda
-        </p>
-      </section>
-
-      <!-- INTRO -->
-      <section class="reveal-el my-10 px-6">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-2">~ ¡Que sí, que por fin! ~</h3>
-        <p class="text-base text-purple-900 font-medium">
-          Después de pasar por un noviazgo durante 9 años preciosos, estamos encantados de decirte que sí, que llegó el momento y que pasamos al siguiente nivel
-        </p>
-        <div class="px-8 my-4">
-          <div class="overflow-hidden aspect-[4/5] relative rounded-2xl shadow-md">
-            <img src="Foto2.png" alt="Natalia e Ivan" class="w-full h-full object-cover"/>
-          </div>
-        </div>
-      </section>
-
-      <!-- ¡NOS CASAMOS! -->
-      <section class="reveal-el my-10 px-6 bg-watercolor-yellow py-8">
-        <p class="font-calligraphy text-4xl text-gray-800 leading-snug">
-          ¡Nos casamos!
-        </p>
-      </section>
-
-      <!-- CEREMONIA -->
-      <section class="reveal-el my-10 px-6">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-2">~ Ceremonia ~</h3>
-        <p class="text-base text-purple-900 font-medium">Torre del Sol</p>
-        <div class="px-8 my-4">
-          <div class="overflow-hidden aspect-[4/5] relative rounded-2xl shadow-md">
-            <img src="Foto3.png" alt="Natalia e Ivan" class="w-full h-full object-cover"/>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-1">Carrer Joan Bardina, 29</p>
-        <p class="text-xs text-gray-400">08830 Sant Boi de Llobregat, Barcelona</p>
-        <p class="text-base text-purple-900 font-semibold mt-2">11:00 h</p>
-
-        <a href="https://maps.app.goo.gl/oAv8nVG8iM7oApnJ8" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center mt-3 text-xs text-gray-500 hover:text-purple-600 transition-colors">
-          <svg class="w-8 h-8 text-amber-300 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11a1 1 0 100-2 1 1 0 000 2z"></path>
-          </svg>
-          <span>(Pulsa para ver en Maps)</span>
-        </a>
-      </section>
-
-      <!-- CELEBRACIÓN -->
-      <section class="reveal-el my-10 px-6">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-2">~ Banquete ~</h3>
-        <p class="text-base text-purple-900 font-medium">Best Western Hotel Mediterraneo</p>
-        <div class="px-8 my-4">
-          <div class="overflow-hidden aspect-[4/5] relative rounded-2xl shadow-md">
-            <img src="Foto4.png" alt="Natalia e Ivan" class="w-full h-full object-cover"/>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-1">Pg. Marítim, 294</p>
-        <p class="text-xs text-gray-400">08860 Barcelona</p>
-        <p class="text-base text-purple-900 font-semibold mt-2">13:00 h</p>
-
-        <a href="https://maps.app.goo.gl/STJMt3jyA3ASarPf7" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center mt-3 text-xs text-gray-500 hover:text-purple-600 transition-colors">
-          <svg class="w-8 h-8 text-amber-300 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11a1 1 0 100-2 1 1 0 000 2z"></path>
-          </svg>
-          <span>(Pulsa para ver en Maps)</span>
-        </a>
-      </section>
-
-      <!-- ITINERARIO -->
-      <section class="reveal-el my-12 px-6 bg-watercolor-lila py-8">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-6">~ Itinerario ~</h3>
-
-        <div class="space-y-6 text-center">
-          <div>
-            <p class="text-xs text-amber-600 font-semibold">11:00 h</p>
-            <p class="text-sm text-gray-800 font-medium">Ceremonia</p>
-          </div>
-          <div>
-            <p class="text-xs text-amber-600 font-semibold">13:00 h</p>
-            <p class="text-sm text-gray-800 font-medium">Cocktail</p>
-          </div>
-          <div>
-            <p class="text-xs text-amber-600 font-semibold">14:30 h</p>
-            <p class="text-sm text-gray-800 font-medium">Banquete</p>
-          </div>
-          <div>
-            <p class="text-xs text-amber-600 font-semibold">17:00 h</p>
-            <p class="text-sm text-gray-800 font-medium">Fiesta</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ALOJAMIENTO -->
-      <section class="reveal-el my-12 px-6 py-8 bg-watercolor-lila">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-3">~ ¿Quieres quedarte a dormir? ~</h3>
-
-        <div class="space-y-3 text-xs text-gray-600 max-w-xs mx-auto leading-relaxed">
-          <p>
-            Para tu total comodidad, tienes la opción de alojarte en el mismo hotel del banquete. Al celebrar la boda allí, el hotel nos ofrece un descuento especial para nuestros invitados.
-          </p>
-          <p>
-            Para reservar debes llamar por teléfono al
-            <a
-              href="tel:936652100"
-              class="font-semibold text-purple-900 underline hover:text-purple-700 transition-colors"
-            >
-              936652100
-            </a>, no olvides mencionar que asistes a la boda de Natalia e Ivan para que te apliquen la tarifa especial.
-          </p>
-        </div>
-
-        <div class="mt-4">
-          <p class="text-sm text-purple-900 font-medium">Best Western Hotel Mediterraneo</p>
-          <p class="text-xs text-gray-500 mt-0.5">Pg. Marítim, 294 · 08860 Barcelona</p>
-        </div>
-
-        <div class="px-8 mt-5">
-          <div class="overflow-hidden aspect-[4/5] relative rounded-2xl shadow-md">
-            <img src="Foto5.png" alt="Best Western Hotel Mediterraneo" class="w-full h-full object-cover"/>
-          </div>
-        </div>
-      </section>
-      
-      <!-- CONFIRMACIÓN -->
-      <section class="reveal-el my-12 px-6 py-8 bg-watercolor-yellow">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-2">~ Confirmación ~</h3>
-        <p class="text-base text-purple-900 font-medium max-w-xs mx-auto">
-          ¡Nos encantaría contar contigo en este día tan especial! Por favor, confírmanos tu asistencia.
-        </p>
-
-        <div class="mt-6">
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSeX8RyGxBsroMRvcY6rqJ_EYcudsysS_BC85aHxeQSvLczZ5Q/viewform?pli=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex flex-col items-center bg-white/90 hover:bg-white px-6 py-4 rounded-2xl shadow-md border border-purple-100 text-purple-900 hover:text-purple-700 transition-all duration-300"
-          >
-            <svg class="w-7 h-7 text-amber-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span class="font-serif-custom text-lg font-semibold tracking-wide">Confirmar asistencia</span>
-            <span class="text-[11px] text-gray-500 mt-0.5">(Pulsa aquí para abrir el formulario)</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ÁLBUM DE FOTOS (WEDSHOOTS) -->
-      <section class="reveal-el my-10 px-6">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-3">~ Álbum de fotos ~</h3>
-
-        <div class="space-y-3 text-xs text-gray-600 max-w-xs mx-auto leading-relaxed mb-5">
-          <p class="font-medium text-purple-900">¡Hola!</p>
-          <p>
-            El día se va acercando y pronto estaremos todos juntos disfrutando de un día muy bonito para nosotros.
-          </p>
-          <p>
-            Hemos creado un álbum en Wedshoots para que todos los invitados podáis compartir las fotos y vídeos que saquéis del gran día ¡porque no queremos perdernos ningún momento!
-          </p>
-          <p>
-            👉 Descarga la app o entra aquí:
-            <a
-              href="http://www.wedshoots.com/download?albumId=ES36e94f78"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-purple-700 underline break-all hover:text-purple-900"
-            >
-              wedshoots.com/download?albumId=ES36e94f78
-            </a>
-          </p>
-          <p>
-            👉 Una vez instalada podrás acceder al álbum introduciendo tu nombre y el código de nuestro álbum:
-            <span class="font-semibold text-purple-900">ES36e94f78</span>
-          </p>
-          <p class="font-medium text-purple-900">
-            ¡Muchas gracias por ser parte de nuestra boda!
-          </p>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl shadow-md border border-purple-100 inline-block max-w-[220px]">
-          <a
-            href="http://www.wedshoots.com/download?albumId=ES36e94f78"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Pulsa para abrir Wedshoots"
-            class="block group"
-          >
-            <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=http%3A%2F%2Fwww.wedshoots.com%2Fdownload%3FalbumId%3DES36e94f78"
-              alt="Código QR para descargar Wedshoots"
-              class="w-40 h-40 mx-auto object-contain rounded-lg"
-            />
-            <p class="text-[11px] text-purple-700 group-hover:underline mt-2 font-medium">
-              (Pulsa en el QR para abrir)
-            </p>
-          </a>
-          <p class="text-[11px] text-gray-400 mt-1">Código del álbum</p>
-          <span class="text-xs font-semibold text-purple-800 tracking-wider">ES36e94f78</span>
-        </div>
-      </section>
-
-      <!-- CUENTA REGRESIVA -->
-      <section class="reveal-el my-12 px-6 py-8 bg-watercolor-yellow">
-        <h3 class="font-calligraphy text-5xl text-gray-800 mb-4">~ Nos vemos en... ~</h3>
-
-        <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
-          <div class="bg-white/80 p-2 rounded-lg shadow-sm">
-            <span id="cd-days" class="text-lg font-bold text-gray-800">0</span>
-            <p class="text-[10px] text-gray-500">Días</p>
-          </div>
-          <div class="bg-white/80 p-2 rounded-lg shadow-sm">
-            <span id="cd-hours" class="text-lg font-bold text-gray-800">0</span>
-            <p class="text-[10px] text-gray-500">Horas</p>
-          </div>
-          <div class="bg-white/80 p-2 rounded-lg shadow-sm">
-            <span id="cd-mins" class="text-lg font-bold text-gray-800">0</span>
-            <p class="text-[10px] text-gray-500">Mins</p>
-          </div>
-          <div class="bg-white/80 p-2 rounded-lg shadow-sm">
-            <span id="cd-secs" class="text-lg font-bold text-gray-800">0</span>
-            <p class="text-[10px] text-gray-500">Segs</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-  </main>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      gsap.registerPlugin(ScrollTrigger);
-
-      const envelopeContainer = document.getElementById("envelope-container");
-      const envelopeScreen = document.getElementById("envelope-screen");
-      const mainContent = document.getElementById("main-content");
-
-      envelopeContainer.addEventListener("click", function() {
-        if (!envelopeContainer.classList.contains("open")) {
-          envelopeContainer.classList.add("open");
-
-          setTimeout(function() {
-            gsap.to(envelopeScreen, {
-              y: "100%",
-              opacity: 0,
-              duration: 1,
-              ease: "power2.inOut",
-              onComplete: function() {
-                envelopeScreen.style.display = "none";
-                mainContent.classList.remove("opacity-0");
-                initScrollAnimations();
-                startCountdown();
-              }
-            });
-          }, 600);
-        }
-      });
-
-      function initScrollAnimations() {
-        const elements = document.querySelectorAll(".reveal-el");
-        elements.forEach(function(el) {
-          gsap.fromTo(el,
-            { opacity: 0, y: 40 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.9,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 85%",
-                toggleActions: "play none none none"
-              }
-            }
-          );
-        });
-      }
-
-      function updateCountdown() {
-        const targetDate = new Date("2027-05-08T11:00:00").getTime();
-        const now = new Date().getTime();
-        const diff = targetDate - now;
-
-        if (diff > 0) {
-          document.getElementById("cd-days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-          document.getElementById("cd-hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-          document.getElementById("cd-mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-          document.getElementById("cd-secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
-        }
-      }
-
-      function startCountdown() {
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-      }
-    });
-  </script>
-
-</body>
-</html>
+          <p class="text-xs
