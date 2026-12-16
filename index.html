@@ -134,17 +134,22 @@
       background: radial-gradient(circle, rgba(254, 245, 209, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
     }
 
-    /* Difuminado suave en la parte inferior de la foto inicial */
-    .torn-edge {
+    /* Onda suave */
+.torn-edge {
       position: relative;
+      clip-path: none;
     }
 
     .torn-edge::after {
       content: "";
       position: absolute;
-      inset: auto 0 0 0;
-      height: 24%;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 75%, #ffffff 100%);
+      left: -2%;
+      right: -2%;
+      bottom: -1px;
+      height: 36px;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0,48 C360,115 1080,-15 1440,56 L1440,120 L0,120 Z'/%3E%3C/svg%3E");
       pointer-events: none;
     }
   </style>
