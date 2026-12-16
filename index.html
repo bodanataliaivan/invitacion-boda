@@ -133,21 +133,19 @@
     .bg-watercolor-yellow {
       background: radial-gradient(circle, rgba(254, 245, 209, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
     }
-
-/* Borde rasgado */
-.torn-edge {
+    
+/* Difuminado suave en la parte inferior de la foto inicial */
+    .torn-edge {
       position: relative;
-      clip-path: polygon(
-        0% 0%, 100% 0%, 100% 96.5%,
-        96% 98%, 92% 96%, 87% 98.5%, 82% 96.5%, 77% 98%,
-        72% 96%, 67% 98.5%, 62% 96.5%, 57% 98%, 52% 96%,
-        47% 98.5%, 42% 96.5%, 37% 98%, 32% 96%, 27% 98.5%,
-        22% 96.5%, 17% 98%, 12% 96%, 7% 98.5%, 3% 96.5%, 0% 98%
-      );
     }
 
     .torn-edge::after {
-      content: none;
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 24%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 75%, #ffffff 100%);
+      pointer-events: none;
     }
   </style>
 </head>
